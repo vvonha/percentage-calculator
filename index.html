@@ -1,170 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Percentage Calculator - Calculate Percentages Instantly</title>
-  <meta name="description" content="Free percentage calculator. Calculate percentage increase, decrease, difference, and more. Simple and fast online tool.">
-  <meta name="keywords" content="percentage calculator, percent increase, percent decrease, calculate percentage, free calculator">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8581458440606037" crossorigin="anonymous"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, sans-serif; background: #f8f9fa; color: #333; min-height: 100vh; }
-    .container { max-width: 800px; margin: 0 auto; padding: 20px; }
-    h1 { text-align: center; margin: 30px 0; font-size: 2.2rem; color: #2c3e50; }
-    .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 30px; }
-    .calc-section { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); margin-bottom: 20px; }
-    .calc-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #34495e; }
-    .calc-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
-    .calc-row span { color: #666; }
-    input[type="number"] { padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem; width: 120px; }
-    input[type="number"]:focus { border-color: #3498db; outline: none; }
-    .calc-btn { padding: 12px 24px; background: #3498db; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; }
-    .calc-btn:hover { background: #2980b9; }
-    .result { font-size: 1.5rem; font-weight: bold; color: #27ae60; margin-top: 15px; padding: 15px; background: #f0fff4; border-radius: 8px; }
-    .ad-space { background: #fff; padding: 20px; text-align: center; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-    footer { text-align: center; padding: 30px; color: #95a5a6; }
-    a { color: #3498db; }
-    .info-section { background: #fff; padding: 25px; border-radius: 12px; margin: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-    .info-section h2 { margin-bottom: 15px; color: #2c3e50; }
-    .info-section p { line-height: 1.8; color: #666; }
-    .formula { background: #f8f9fa; padding: 15px; border-radius: 8px; font-family: monospace; margin: 15px 0; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percentage Calculator - Calculate Any Percentage</title>
+    <meta name="description" content="Calculate percentages easily. Find percentage of a number, percentage change, increase/decrease, and more.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--primary:#14b8a6;--bg:#0a0a0f;--card:#111118;--text:#fff;--text-muted:#71717a;--border:rgba(255,255,255,0.06);--gradient:linear-gradient(135deg,#14b8a6 0%,#2dd4bf 100%)}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+        .container{max-width:600px;margin:0 auto;padding:24px}
+        header{text-align:center;padding:50px 0 40px}
+        .logo{font-size:3rem;margin-bottom:16px}
+        h1{font-size:2.4rem;font-weight:800;margin-bottom:12px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .subtitle{color:var(--text-muted);font-size:1.1rem}
+        .card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:28px;margin-bottom:20px}
+        .card h3{font-size:1.1rem;margin-bottom:20px;color:var(--text-muted)}
+        .calc-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+        .calc-row span{color:var(--text-muted);font-weight:500}
+        input{padding:16px 20px;border:1px solid var(--border);border-radius:12px;font-size:1.1rem;background:rgba(255,255,255,0.02);color:var(--text);width:120px;font-family:inherit;text-align:center}
+        input:focus{outline:none;border-color:var(--primary);background:rgba(20,184,166,0.05)}
+        .result-box{background:rgba(20,184,166,0.1);border:2px solid var(--primary);border-radius:16px;padding:24px;text-align:center;margin-top:16px}
+        .result-value{font-size:2.5rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .result-label{color:var(--text-muted);margin-top:8px}
+        .calc-btn{padding:16px 28px;background:var(--gradient);border:none;border-radius:12px;font-size:1rem;font-weight:600;color:#fff;cursor:pointer;transition:all 0.3s}
+        .calc-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(20,184,166,0.3)}
+        footer{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:0.9rem}
+        footer a{color:var(--primary);text-decoration:none}
+        @media(max-width:480px){h1{font-size:2rem}input{width:100%}.calc-row{flex-direction:column;align-items:stretch}.calc-row span{text-align:center}}
+    </style>
 </head>
 <body>
-  <div class="container">
-    <h1>🔢 Percentage Calculator</h1>
-    <p class="subtitle">Calculate percentages quickly and easily</p>
-    
-    <div class="ad-space">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8581458440606037" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
-    
-    <!-- Calculator 1: What is X% of Y? -->
-    <div class="calc-section">
-      <div class="calc-title">What is X% of Y?</div>
-      <div class="calc-row">
-        <span>What is</span>
-        <input type="number" id="c1_percent" placeholder="10">
-        <span>% of</span>
-        <input type="number" id="c1_number" placeholder="200">
-        <span>?</span>
-        <button class="calc-btn" onclick="calc1()">Calculate</button>
-      </div>
-      <div class="result" id="result1">Enter values and click Calculate</div>
-    </div>
-    
-    <!-- Calculator 2: X is what % of Y? -->
-    <div class="calc-section">
-      <div class="calc-title">X is what percent of Y?</div>
-      <div class="calc-row">
-        <input type="number" id="c2_x" placeholder="25">
-        <span>is what % of</span>
-        <input type="number" id="c2_y" placeholder="200">
-        <span>?</span>
-        <button class="calc-btn" onclick="calc2()">Calculate</button>
-      </div>
-      <div class="result" id="result2">Enter values and click Calculate</div>
-    </div>
-    
-    <!-- Calculator 3: Percentage Increase/Decrease -->
-    <div class="calc-section">
-      <div class="calc-title">Percentage Change (Increase/Decrease)</div>
-      <div class="calc-row">
-        <span>From</span>
-        <input type="number" id="c3_from" placeholder="100">
-        <span>to</span>
-        <input type="number" id="c3_to" placeholder="150">
-        <button class="calc-btn" onclick="calc3()">Calculate</button>
-      </div>
-      <div class="result" id="result3">Enter values and click Calculate</div>
-    </div>
-    
-    <!-- Calculator 4: Increase/Decrease by % -->
-    <div class="calc-section">
-      <div class="calc-title">Increase or Decrease a Number by %</div>
-      <div class="calc-row">
-        <input type="number" id="c4_number" placeholder="100">
-        <select id="c4_type">
-          <option value="increase">+ increase by</option>
-          <option value="decrease">- decrease by</option>
-        </select>
-        <input type="number" id="c4_percent" placeholder="20">
-        <span>%</span>
-        <button class="calc-btn" onclick="calc4()">Calculate</button>
-      </div>
-      <div class="result" id="result4">Enter values and click Calculate</div>
-    </div>
-    
-    <div class="ad-space">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8581458440606037" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
-    
-    <div class="info-section">
-      <h2>How to Calculate Percentages</h2>
-      <p>A percentage is a way to express a number as a fraction of 100. The word "percent" means "per hundred."</p>
-      
-      <h3 style="margin-top:20px;">Common Formulas:</h3>
-      <div class="formula">What is X% of Y? → (X / 100) × Y</div>
-      <div class="formula">X is what % of Y? → (X / Y) × 100</div>
-      <div class="formula">Percentage Change = ((New - Old) / Old) × 100</div>
+    <div class="container">
+        <header>
+            <div class="logo">%</div>
+            <h1>Percentage Calculator</h1>
+            <p class="subtitle">Calculate any percentage instantly</p>
+        </header>
+        
+        <div class="card">
+            <h3>📊 What is X% of Y?</h3>
+            <div class="calc-row">
+                <span>What is</span>
+                <input type="number" id="p1-percent" placeholder="10">
+                <span>% of</span>
+                <input type="number" id="p1-number" placeholder="200">
+                <span>?</span>
+                <button class="calc-btn" onclick="calc1()">Calculate</button>
+            </div>
+            <div class="result-box" id="result1" style="display:none">
+                <div class="result-value" id="result1-value">--</div>
+                <div class="result-label" id="result1-label">--</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>🔢 X is what % of Y?</h3>
+            <div class="calc-row">
+                <input type="number" id="p2-part" placeholder="25">
+                <span>is what % of</span>
+                <input type="number" id="p2-whole" placeholder="200">
+                <span>?</span>
+                <button class="calc-btn" onclick="calc2()">Calculate</button>
+            </div>
+            <div class="result-box" id="result2" style="display:none">
+                <div class="result-value" id="result2-value">--</div>
+                <div class="result-label" id="result2-label">--</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>📈 Percentage Change</h3>
+            <div class="calc-row">
+                <span>From</span>
+                <input type="number" id="p3-from" placeholder="100">
+                <span>to</span>
+                <input type="number" id="p3-to" placeholder="150">
+                <button class="calc-btn" onclick="calc3()">Calculate</button>
+            </div>
+            <div class="result-box" id="result3" style="display:none">
+                <div class="result-value" id="result3-value">--</div>
+                <div class="result-label" id="result3-label">--</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>➕ Increase/Decrease by %</h3>
+            <div class="calc-row">
+                <input type="number" id="p4-number" placeholder="100">
+                <select id="p4-op" style="padding:16px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,0.02);color:var(--text);font-size:1rem">
+                    <option value="increase">+ increase</option>
+                    <option value="decrease">- decrease</option>
+                </select>
+                <span>by</span>
+                <input type="number" id="p4-percent" placeholder="20">
+                <span>%</span>
+                <button class="calc-btn" onclick="calc4()">Calculate</button>
+            </div>
+            <div class="result-box" id="result4" style="display:none">
+                <div class="result-value" id="result4-value">--</div>
+                <div class="result-label" id="result4-label">--</div>
+            </div>
+        </div>
     </div>
     
     <footer>
-      <p>Made with ❤️ | <a href="https://vvonha.github.io/crypto-funding-scanner/">More Free Tools</a></p>
+        <p>© 2026 <a href="https://t.me/vvonha">@vvonha</a> · More tools at vvonha.github.io</p>
     </footer>
-  </div>
-  
-  <script>
-    function calc1() {
-      const percent = parseFloat(document.getElementById('c1_percent').value);
-      const number = parseFloat(document.getElementById('c1_number').value);
-      if (isNaN(percent) || isNaN(number)) {
-        document.getElementById('result1').textContent = 'Please enter valid numbers';
-        return;
-      }
-      const result = (percent / 100) * number;
-      document.getElementById('result1').textContent = `${percent}% of ${number} = ${result.toFixed(2)}`;
-    }
     
-    function calc2() {
-      const x = parseFloat(document.getElementById('c2_x').value);
-      const y = parseFloat(document.getElementById('c2_y').value);
-      if (isNaN(x) || isNaN(y) || y === 0) {
-        document.getElementById('result2').textContent = 'Please enter valid numbers';
-        return;
-      }
-      const result = (x / y) * 100;
-      document.getElementById('result2').textContent = `${x} is ${result.toFixed(2)}% of ${y}`;
-    }
-    
-    function calc3() {
-      const from = parseFloat(document.getElementById('c3_from').value);
-      const to = parseFloat(document.getElementById('c3_to').value);
-      if (isNaN(from) || isNaN(to) || from === 0) {
-        document.getElementById('result3').textContent = 'Please enter valid numbers';
-        return;
-      }
-      const change = ((to - from) / from) * 100;
-      const direction = change >= 0 ? 'increase' : 'decrease';
-      document.getElementById('result3').textContent = `${Math.abs(change).toFixed(2)}% ${direction} (from ${from} to ${to})`;
-    }
-    
-    function calc4() {
-      const number = parseFloat(document.getElementById('c4_number').value);
-      const percent = parseFloat(document.getElementById('c4_percent').value);
-      const type = document.getElementById('c4_type').value;
-      if (isNaN(number) || isNaN(percent)) {
-        document.getElementById('result4').textContent = 'Please enter valid numbers';
-        return;
-      }
-      const change = number * (percent / 100);
-      const result = type === 'increase' ? number + change : number - change;
-      const word = type === 'increase' ? 'increased' : 'decreased';
-      document.getElementById('result4').textContent = `${number} ${word} by ${percent}% = ${result.toFixed(2)}`;
-    }
-  </script>
+    <script>
+        function calc1() {
+            const percent = parseFloat(document.getElementById('p1-percent').value);
+            const number = parseFloat(document.getElementById('p1-number').value);
+            if (isNaN(percent) || isNaN(number)) return;
+            const result = (percent / 100) * number;
+            document.getElementById('result1').style.display = 'block';
+            document.getElementById('result1-value').textContent = result.toFixed(2);
+            document.getElementById('result1-label').textContent = `${percent}% of ${number} = ${result.toFixed(2)}`;
+        }
+        
+        function calc2() {
+            const part = parseFloat(document.getElementById('p2-part').value);
+            const whole = parseFloat(document.getElementById('p2-whole').value);
+            if (isNaN(part) || isNaN(whole) || whole === 0) return;
+            const result = (part / whole) * 100;
+            document.getElementById('result2').style.display = 'block';
+            document.getElementById('result2-value').textContent = result.toFixed(2) + '%';
+            document.getElementById('result2-label').textContent = `${part} is ${result.toFixed(2)}% of ${whole}`;
+        }
+        
+        function calc3() {
+            const from = parseFloat(document.getElementById('p3-from').value);
+            const to = parseFloat(document.getElementById('p3-to').value);
+            if (isNaN(from) || isNaN(to) || from === 0) return;
+            const change = ((to - from) / from) * 100;
+            const sign = change >= 0 ? '+' : '';
+            document.getElementById('result3').style.display = 'block';
+            document.getElementById('result3-value').textContent = sign + change.toFixed(2) + '%';
+            document.getElementById('result3-label').textContent = change >= 0 ? 
+                `📈 Increased by ${change.toFixed(2)}%` : 
+                `📉 Decreased by ${Math.abs(change).toFixed(2)}%`;
+        }
+        
+        function calc4() {
+            const number = parseFloat(document.getElementById('p4-number').value);
+            const percent = parseFloat(document.getElementById('p4-percent').value);
+            const op = document.getElementById('p4-op').value;
+            if (isNaN(number) || isNaN(percent)) return;
+            const change = number * (percent / 100);
+            const result = op === 'increase' ? number + change : number - change;
+            document.getElementById('result4').style.display = 'block';
+            document.getElementById('result4-value').textContent = result.toFixed(2);
+            document.getElementById('result4-label').textContent = 
+                `${number} ${op === 'increase' ? '+' : '-'} ${percent}% = ${result.toFixed(2)}`;
+        }
+    </script>
 </body>
 </html>
